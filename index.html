@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grupo Segura — Segura & Gonçalves, Aliplus e Upperspace. Equipamentos para condução e controlo de água e equipamentos urbanos.">
+  <title>GRUPO SEGURA</title>
+  <style>
+    :root {
+      --green: #238653;
+      --blue: #176b9b;
+      --red: #c83d42;
+      --black: #15191c;
+      --ink: #242a2e;
+      --muted: #68737a;
+      --paper: #f5f7f6;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .topbar { background: var(--black); color: #fff; padding: 9px 5%; font-size: .88rem; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    header { background: rgba(255,255,255,.97); position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 14px #00000012; }
+    .nav { max-width: 1180px; margin:auto; padding: 16px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { text-decoration:none; font-weight:900; letter-spacing:.06em; font-size:1.28rem; color:var(--black); }
+    .brand span:nth-child(1) { color:var(--green); } .brand span:nth-child(2) { color:var(--blue); } .brand span:nth-child(3) { color:var(--red); }
+    nav { display:flex; gap:20px; flex-wrap:wrap; justify-content:flex-end; }
+    nav a { text-decoration:none; font-size:.92rem; font-weight:700; color:#30383d; }
+    nav a:hover { color:var(--green); }
+    .hero { color:#fff; background: linear-gradient(115deg, rgba(13,25,25,.92), rgba(20,66,79,.82)), linear-gradient(90deg,var(--green),var(--blue)); padding:100px 24px 92px; }
+    .hero-inner { max-width:1180px; margin:auto; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.2em; font-size:.8rem; font-weight:700; color:#c8e8d5; }
+    h1 { font-size:clamp(2.5rem,7vw,5.2rem); line-height:1.02; margin:14px 0 20px; letter-spacing:.025em; }
+    .hero p { max-width:650px; font-size:1.15rem; color:#e7eeee; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .btn { display:inline-block; padding:12px 19px; border-radius:5px; text-decoration:none; font-weight:700; background:var(--green); color:#fff; }
+    .btn.outline { background:transparent; border:1px solid #ffffffa8; }
+    main section { padding:76px 24px; scroll-margin-top:90px; }
+    .wrap { max-width:1180px; margin:auto; }
+    .section-kicker { color:var(--green); font-size:.78rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+    h2 { font-size:clamp(1.9rem,4vw,2.8rem); line-height:1.15; margin:8px 0 16px; color:var(--black); }
+    .intro { max-width:760px; color:var(--muted); font-size:1.05rem; }
+    .brands { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:34px; }
+    .brand-card { background:#fff; border-radius:10px; padding:27px; box-shadow:0 8px 28px #14242b0c; border-top:5px solid var(--green); }
+    .brand-card:nth-child(2) { border-color:var(--blue); } .brand-card:nth-child(3) { border-color:var(--red); }
+    .brand-card h3 { margin:0 0 10px; font-size:1.35rem; color:var(--black); }
+    .brand-card p { color:var(--muted); margin:0 0 18px; }
+    .brand-card a { font-weight:700; text-decoration:none; color:var(--blue); }
+    .company-section { background:#fff; }
+    .company { padding:34px 0; border-bottom:1px solid #e6ebea; }
+    .company:last-child { border-bottom:0; }
+    .company-head { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap; }
+    .company-head p { color:var(--muted); margin:5px 0 0; }
+    .tag { display:inline-block; background:#edf6f0; color:var(--green); border-radius:30px; padding:5px 11px; font-size:.78rem; font-weight:800; }
+    .blue-tag { background:#edf4f9; color:var(--blue); }
+    .red-tag { background:#fbefef; color:var(--red); }
+    .subheading { font-size:1.05rem; margin:27px 0 12px; color:var(--black); }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .placeholder { min-height:155px; border:1px dashed #b9c5c2; background:linear-gradient(135deg,#f1f5f3,#e7eeeb); border-radius:8px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:18px; color:#6b7772; }
+    .placeholder strong { color:#394740; }
+    .placeholder small { margin-top:5px; }
+    .info-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .info-box { background:var(--paper); padding:18px; border-radius:8px; }
+    .info-box h4 { margin:0 0 6px; color:var(--black); }
+    .info-box p { margin:0; color:var(--muted); }
+    .contact { background:var(--black); color:#fff; }
+    .contact h2 { color:#fff; }
+    .contact .section-kicker { color:#8dd3aa; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:34px; margin-top:30px; }
+    .contact-list { display:grid; gap:16px; }
+    .contact-item { padding:15px 0; border-bottom:1px solid #ffffff25; }
+    .contact-item strong { display:block; color:#a9daba; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; }
+    .contact-item a { color:#fff; text-decoration:none; }
+    .contact-form { background:#ffffff0d; padding:24px; border:1px solid #ffffff22; border-radius:10px; }
+    .contact-form label { display:block; margin:12px 0 5px; font-size:.9rem; }
+    .contact-form input, .contact-form textarea { width:100%; padding:12px; border:1px solid #ffffff35; border-radius:5px; background:#fff; color:#222; font:inherit; }
+    .contact-form textarea { min-height:110px; resize:vertical; }
+    .contact-form button { margin-top:15px; border:0; cursor:pointer; font:inherit; }
+    footer { background:#0d1012; color:#aeb8b5; padding:22px 24px; text-align:center; font-size:.85rem; }
+    @media (max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; }
+      nav { justify-content:flex-start; gap:12px 16px; }
+      .brands, .gallery, .contact-grid, .info-grid { grid-template-columns:1fr; }
+      .hero { padding:72px 22px; }
+      main section { padding:58px 20px; }
+      .placeholder { min-height:130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>GRUPO SEGURA</span>
+    <span><a href="mailto:geral@gsegura.pt">geral@gsegura.pt</a> &nbsp;|&nbsp; 241 632 396</span>
+  </div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#inicio"><span>GRUPO</span> <span>SEGU</span><span>RA</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#segura-goncalves">Segura &amp; Gonçalves</a>
+        <a href="#aliplus">Aliplus</a>
+        <a href="#upperspace">Upperspace</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="eyebrow">Um grupo, várias soluções</div>
+      <h1>GRUPO<br>SEGURA</h1>
+      <p>Soluções e equipamentos para diferentes necessidades, através das marcas Segura &amp; Gonçalves, Aliplus e Upperspace.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#sobre">Conheça o grupo</a>
+        <a class="btn outline" href="#contactos">Entre em contacto</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="sobre">
+      <div class="wrap">
+        <div class="section-kicker">Sobre nós</div>
+        <h2>Conheça o Grupo Segura</h2>
+        <p class="intro">O Grupo Segura reúne três áreas de atividade: equipamentos para condução e controlo de água, equipamentos urbanos e uma nova área em desenvolvimento.</p>
+        <div class="brands">
+          <article class="brand-card">
+            <h3>Segura &amp; Gonçalves</h3>
+            <p>Equipamentos para condução e controlo de água.</p>
+            <a href="#segura-goncalves">Explorar área →</a>
+          </article>
+          <article class="brand-card">
+            <h3>Aliplus</h3>
+            <p>Equipamentos urbanos.</p>
+            <a href="#aliplus">Explorar área →</a>
+          </article>
+          <article class="brand-card">
+            <h3>Upperspace</h3>
+            <p>Uma nova área do grupo, brevemente disponível.</p>
+            <a href="#upperspace">Saber mais →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="company-section" id="segura-goncalves">
+      <div class="wrap company">
+        <div class="company-head">
+          <div>
+            <span class="tag">Verde</span>
+            <h2>Segura &amp; Gonçalves</h2>
+            <p>Equipamentos para condução e controlo de água.</p>
+          </div>
+          <a class="btn" href="mailto:seguragoncalves@sapo.pt?subject=Pedido%20de%20or%C3%A7amento">Pedir orçamento</a>
+        </div>
+        <h3 class="subheading">Galeria</h3>
+        <div class="gallery">
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Produto ou projeto</small></div>
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Produto ou projeto</small></div>
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Produto ou projeto</small></div>
+        </div>
+        <h3 class="subheading">Material vendido</h3>
+        <div class="info-grid">
+          <div class="info-box"><h4>Equipamentos</h4><p>Adicione aqui os equipamentos e materiais comercializados.</p></div>
+          <div class="info-box"><h4>Catálogo</h4><p>Adicione aqui descrições, referências ou ligações para fichas técnicas.</p></div>
+        </div>
+        <p style="margin-top:22px"><strong>Email para pedidos de orçamento:</strong> <a href="mailto:seguragoncalves@sapo.pt">seguragoncalves@sapo.pt</a></p>
+      </div>
+    </section>
+
+    <section id="aliplus">
+      <div class="wrap company">
+        <div class="company-head">
+          <div>
+            <span class="tag blue-tag">Azul</span>
+            <h2>Aliplus</h2>
+            <p>Equipamentos urbanos.</p>
+          </div>
+          <a class="btn" href="mailto:aliplus@sapo.pt?subject=Pedido%20de%20or%C3%A7amento">Pedir orçamento</a>
+        </div>
+        <h3 class="subheading">Galeria</h3>
+        <div class="gallery">
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Equipamento ou instalação</small></div>
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Equipamento ou instalação</small></div>
+          <div class="placeholder"><strong>Adicionar fotografia</strong><small>Equipamento ou instalação</small></div>
+        </div>
+        <h3 class="subheading">Material vendido</h3>
+        <div class="info-grid">
+          <div class="info-box"><h4>Equipamentos urbanos</h4><p>Adicione aqui os materiais e equipamentos disponíveis.</p></div>
+          <div class="info-box"><h4>Catálogo</h4><p>Adicione aqui referências, descrições ou fichas técnicas.</p></div>
+        </div>
+        <h3 class="subheading">Tipos de trabalhos efetuados</h3>
+        <div class="gallery">
+          <div class="placeholder"><strong>Adicionar trabalho</strong><small>Descrição e fotografia</small></div>
+          <div class="placeholder"><strong>Adicionar trabalho</strong><small>Descrição e fotografia</small></div>
+          <div class="placeholder"><strong>Adicionar trabalho</strong><small>Descrição e fotografia</small></div>
+        </div>
+        <p style="margin-top:22px"><strong>Email para pedidos de orçamento:</strong> <a href="mailto:aliplus@sapo.pt">aliplus@sapo.pt</a></p>
+      </div>
+    </section>
+
+    <section id="upperspace" style="background:#f0f2f1">
+      <div class="wrap company">
+        <span class="tag red-tag">Vermelho</span>
+        <h2>Upperspace</h2>
+        <p class="intro">Brevemente em construção. Estamos a preparar esta área para apresentar novidades.</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contactos">
+      <div class="wrap">
+        <div class="section-kicker">Fale connosco</div>
+        <h2>Contactos</h2>
+        <p>Para informações gerais, entre em contacto com o Grupo Segura.</p>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <div class="contact-item"><strong>Email</strong><a href="mailto:geral@gsegura.pt">geral@gsegura.pt</a></div>
+            <div class="contact-item"><strong>Telefone</strong><a href="tel:+351241632396">241 632 396</a></div>
+            <div class="contact-item"><strong>Morada</strong><span>Bairro das Carrasqueiras, 49 CV<br>Gavião, Portalegre, Portugal</span></div>
+          </div>
+          <form class="contact-form" onsubmit="sendMail(event)">
+            <h3 style="margin:0">Envie-nos uma mensagem</h3>
+            <label for="nome">Nome</label><input id="nome" name="nome" required>
+            <label for="email">Email</label><input id="email" name="email" type="email" required>
+            <label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required></textarea>
+            <button class="btn" type="submit">Preparar email</button>
+            <p style="font-size:.78rem;color:#c4ceca">O botão abre o seu programa de email com a mensagem preparada.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> GRUPO SEGURA. Todos os direitos reservados.</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function sendMail(event) {
+      event.preventDefault();
+      const f = event.target;
+      const subject = encodeURIComponent('Contacto através do site — Grupo Segura');
+      const body = encodeURIComponent('Nome: ' + f.nome.value + '\\nEmail: ' + f.email.value + '\\n\\nMensagem:\\n' + f.mensagem.value);
+      window.location.href = 'mailto:geral@gsegura.pt?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
